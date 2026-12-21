@@ -18,7 +18,7 @@ impl Perceptron {
     pub fn forward(&self, inputs: &[f32]) -> f32 {
         Self::relu(self.sum(inputs))
     }
-    pub fn sum(&self, inputs: &[f32]) -> f32 {
+    fn sum(&self, inputs: &[f32]) -> f32 {
         let mut total: f32 = self.bias;
         let mut i = 0;
         while i < inputs.len() {
@@ -27,7 +27,7 @@ impl Perceptron {
         }
         total
     }
-    pub fn relu(output: f32) -> f32 {
+    fn relu(output: f32) -> f32 {
         output.max(0.0)
     }
 }
